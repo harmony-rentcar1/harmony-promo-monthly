@@ -42,7 +42,7 @@
       '<label>관심 차종<select name="car">' + carOptions().map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('') + '</select></label>' +
       '<div class="consult-hp" aria-hidden="true"><label>웹사이트<input name="hp" tabindex="-1" autocomplete="off"></label></div>' +
       '<div class="consult-agree"><b>' + esc(consent.title) + '</b><ul>' + consent.lines.map(function (l) { return '<li>' + esc(l) + '</li>'; }).join('') + '</ul>' +
-      (consent.policyUrl ? '<a class="consult-policy" href="' + esc(consent.policyUrl) + '" target="_blank" rel="noopener noreferrer">' + esc(consent.policyLabel || '개인정보 처리방침') + '</a>' : '') +
+      (window.PRIVACY_POLICY ? '<button type="button" class="consult-policy" data-act="policy">' + esc(consent.policyLabel || '개인정보 처리방침') + '</button>' : '') +
       '<label class="consult-check"><input type="checkbox" name="consent"> 위 내용에 동의합니다.</label></div>' +
       '<p class="consult-error" role="alert" hidden></p><button type="submit" class="consult-submit">상담 신청하기</button></form></div>' +
       '<div data-step="confirm" hidden><h2>휴대폰 번호 확인</h2><p class="consult-sub">입력하신 번호로 상담 연락을 드릴 예정입니다.</p><p class="consult-number"></p>' +
@@ -70,10 +70,44 @@
       var act = e.target.getAttribute && e.target.getAttribute('data-act');
       if (e.target === dlg || e.target.classList.contains('consult-close') || act === 'close') close();
       else if (act === 'edit') step('form');
+      else if (act === 'policy') openPolicy();
       else if (act === 'send') send(form, e.target);
     });
     dlg.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
   }
+
+  /* 개인정보 처리방침 팝업 (상담신청 창 위에 겹쳐서 열림) */
+  var pol, polFocus;
+  function openPolicy() {
+    var P = window.PRIVACY_POLICY;
+    if (!pol) {
+      var html = '';
+      P.sections.forEach(function (sec) {
+        if (sec.h) html += '<h3>' + esc(sec.h) + '</h3>';
+        var list = false;
+        sec.body.forEach(function (t) {
+          var li = t.indexOf('- ') === 0;
+          if (list && !li) { html += '</ul>'; list = false; }
+          if (li) { if (!list) { html += '<ul>'; list = true; } html += '<li>' + esc(t.slice(2)) + '</li>'; }
+          else if (t.indexOf('## ') === 0) html += '<h4>' + esc(t.slice(3)) + '</h4>';
+          else html += '<p>' + esc(t) + '</p>';
+        });
+        if (list) html += '</ul>';
+      });
+      pol = document.createElement('div');
+      pol.className = 'consult-overlay consult-policy-overlay'; pol.hidden = true;
+      pol.innerHTML = '<div class="consult-box consult-policy-box" role="dialog" aria-modal="true" aria-labelledby="policy-title" tabindex="-1">' +
+        '<button type="button" class="consult-close" aria-label="닫기" data-pclose="1">×</button><h2 id="policy-title">' + esc(P.title) + '</h2>' +
+        '<div class="consult-policy-text">' + html + '</div><button type="button" class="consult-submit" data-pclose="1">닫기</button></div>';
+      document.body.appendChild(pol);
+      pol.addEventListener('click', function (e) { if (e.target === pol || e.target.getAttribute('data-pclose')) closePolicy(); });
+      pol.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); closePolicy(); } });
+    }
+    polFocus = document.activeElement; pol.hidden = false;
+    pol.querySelector('.consult-policy-text').scrollTop = 0;
+    pol.querySelector('.consult-box').focus();
+  }
+  function closePolicy() { pol.hidden = true; if (polFocus) polFocus.focus(); }
 
   function step(name) {
     dlg.querySelectorAll('[data-step]').forEach(function (s) { s.hidden = s.getAttribute('data-step') !== name; });

@@ -14,7 +14,6 @@ window.CONSULT_CONSENT = {
     "보유 기간: 수집·이용 목적 달성 후 지체 없이 파기 (관계 법령에 따라 보존이 필요한 경우 해당 기간 보관)",
     "동의를 거부할 수 있으나, 거부 시 온라인 상담신청이 제한됩니다."
   ],
-  // 다이렉트 사이트의 공식 개인정보 처리방침 (개정되어도 이 주소의 최신 내용이 보임)
-  policyUrl: "https://harmonyrentcar.com/popup/privacy",
+  // 누르면 이 페이지 안에서 처리방침 팝업(assets/privacy.js)이 열립니다
   policyLabel: "개인정보 처리방침 전문 보기"
 };
