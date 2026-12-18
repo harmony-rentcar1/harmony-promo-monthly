@@ -189,3 +189,11 @@ body.consult-lock{overflow:hidden}
 .consult-ghost{display:block;width:100%;margin-top:8px;border:1px solid #d9cfc4;background:#fff;border-radius:12px;padding:12px;font:inherit;font-weight:800;color:#5a4a42;cursor:pointer}
 .consult-number{margin:4px 0 16px;font-size:26px;font-weight:900;letter-spacing:.02em;color:#175641;text-align:center}
 .consult-policy{display:inline-block;margin:0 0 8px;color:#175641;font-weight:800;text-decoration:underline}
+button.consult-policy{background:none;border:0;padding:0;font:inherit;font-size:12px;cursor:pointer}
+.consult-policy-overlay{z-index:10002}
+.consult-policy-box{width:min(560px,100%)}
+.consult-policy-text{max-height:58vh;overflow:auto;margin:10px 0 14px;padding-right:6px;font-size:13px;line-height:1.7;color:#3b2f2a}
+.consult-policy-text h3{margin:18px 0 6px;font-size:14px}
+.consult-policy-text h4{margin:12px 0 4px;font-size:13px;color:#175641}
+.consult-policy-text p{margin:0 0 8px}
+.consult-policy-text ul{margin:0 0 8px;padding-left:18px}
