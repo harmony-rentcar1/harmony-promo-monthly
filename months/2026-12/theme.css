@@ -1,0 +1,36 @@
+#snow{position:fixed;inset:0;z-index:15;pointer-events:none;width:100%;height:100%;opacity:.68}
+.sleigh-flight{position:absolute;left:0;top:30px;width:260px;z-index:4;pointer-events:none;
+  transform:translate3d(calc(100vw + 300px),0,0);will-change:transform;
+  animation:holidayFlight 20s cubic-bezier(.42,.02,.57,.98) infinite;
+  filter:drop-shadow(0 7px 6px rgba(31,8,5,.23))}
+.sleigh-bob{display:block;transform-origin:center 65%;animation:holidayBob 2.1s ease-in-out infinite}
+.sleigh-art{width:100%;height:auto;display:block;overflow:visible}
+@keyframes holidayFlight{
+  0%{transform:translate3d(calc(100vw + 260px),25px,0) rotate(-2deg)}
+  17%{transform:translate3d(calc(76vw + 160px),-2px,0) rotate(1deg)}
+  44%{transform:translate3d(calc(40vw + 60px),-15px,0) rotate(-1.8deg)}
+  72%{transform:translate3d(calc(0px - 10vw),4px,0) rotate(1.8deg)}
+  100%{transform:translate3d(-320px,-12px,0) rotate(-1deg)}
+}
+@keyframes holidayBob{0%,100%{transform:translateY(2px) rotate(1.1deg)}50%{transform:translateY(-8px) rotate(-1.1deg)}}
+.reindeer-leg-a,.reindeer-leg-b{transform-box:fill-box;transform-origin:50% 10%;animation:reindeerStride .62s ease-in-out infinite alternate}
+.reindeer-leg-b{animation-delay:-.31s}
+@keyframes reindeerStride{0%{transform:rotate(-10deg) translateY(-1px)}100%{transform:rotate(13deg) translateY(2px)}}
+.santa-wave{transform-box:fill-box;transform-origin:9% 90%;animation:santaHello 1.5s ease-in-out infinite}
+@keyframes santaHello{0%,100%{transform:rotate(-11deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-4deg)}}
+.rudolph-nose-glow{transform-origin:34px 61px;animation:nosePulse 1.6s ease-in-out infinite}
+@keyframes nosePulse{0%,100%{opacity:.28;transform:scale(.76)}50%{opacity:1;transform:scale(1.16)}}
+.flight-trail{position:absolute;inset:0;pointer-events:none;z-index:-1}
+.flight-trail i{position:absolute;display:block;width:5px;height:5px;border-radius:50%;background:#ffdf93;
+  box-shadow:0 0 10px 3px rgba(255,215,146,.55);animation:trailTwinkle 1.5s ease-out infinite}
+.flight-trail i:nth-child(1){left:99%;top:32%;animation-delay:0s}
+.flight-trail i:nth-child(2){left:109%;top:60%;width:3px;height:3px;animation-delay:-.25s}
+.flight-trail i:nth-child(3){left:123%;top:15%;width:4px;height:4px;animation-delay:-.6s}
+.flight-trail i:nth-child(4){left:134%;top:75%;width:2px;height:2px;animation-delay:-.9s}
+.flight-trail i:nth-child(5){left:150%;top:45%;width:3px;height:3px;animation-delay:-1.2s}
+.flight-trail i:nth-child(6){left:113%;top:87%;width:2px;height:2px;animation-delay:-.43s}
+.flight-trail i:nth-child(7){left:144%;top:8%;width:2px;height:2px;animation-delay:-.74s}
+@keyframes trailTwinkle{0%{opacity:0;transform:translate3d(-12px,0,0) scale(.5)}30%{opacity:.95}100%{opacity:0;transform:translate3d(20px,-12px,0) scale(.25)}}
+.twinkle{position:absolute;top:27px;left:35%;font-size:23px;color:#f4dca6;animation:twinkle 2.8s ease-in-out infinite;pointer-events:none}@keyframes twinkle{50%{opacity:.23;transform:scale(.65)}}
+@media(max-width:800px){.sleigh-flight{width:190px;top:25px;animation-duration:17s}.flight-trail{opacity:.7}}
+@media(prefers-reduced-motion:reduce){.sleigh-flight{display:none}}
