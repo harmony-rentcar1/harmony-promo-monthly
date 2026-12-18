@@ -124,10 +124,11 @@
       etc_1: form.elements.car.value.replace(/[^\p{L}\p{N}\s·\-./]/gu, '').trim().slice(0, 100),
       hp: form.elements.hp.value, consent: form.elements.consent.checked, inflow_params: inflow()
     };
-    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+    fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(body) })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (r) {
         if (r.j && r.j.success) { form.reset(); step('done'); return; }
+        console.warn('[상담신청] 접수 실패 status=' + r.s, r.j && (r.j.errors || r.j.message)); // 사유 확인용(입력한 값은 기록하지 않음)
         throw new Error(r.s === 429 ? 'rate' : 'fail');
       })
       .catch(function (e) {
