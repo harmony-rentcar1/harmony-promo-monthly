@@ -48,6 +48,17 @@
       (desc ? '<p>' + esc(desc) + '</p>' : '') + '</div><span aria-hidden="true" class="ornament">' + esc(ornament || '✦') + '</span></div>';
   }
 
+  function launch(p, base) {
+    var l = p.launch;
+    if (!l) return '';
+    return '<section class="section launch-section" id="actyon-launch">' + sectionHeading(l.kicker, l.title, l.desc) +
+      '<div class="launch-banner">' + picture(base, l.image, { cls: 'banner-image', pictureCls: 'picture', maxw: 700 }) + '</div>' + launchTable(l) + '</section>';
+  }
+  function launchTable(l) {
+    if (!l.rows || !l.rows.length) return '';
+    var rows = l.rows.map(function(r){return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td><td>' + esc(r[2]) + '</td><td>100만원 <small>(분납 가능)</small></td></tr>';}).join('');
+    return '<div class="ns-shell actyon-list"><span class="ns-over">ACTYON HYBRID · S8</span><h2>액티언 하이브리드 옵션별 렌트료 안내</h2><p>총 ' + l.rows.length + '가지 옵션 구성 · 연간 약정 30,000km</p><div class="ns-highlights"><div>월 렌트료<strong>684,000원부터</strong></div><div>보증금<strong>100만원 (분납 가능)</strong></div></div><details><summary>전체 ' + l.rows.length + '가지 옵션 확인하기</summary><div class="ns-table actyon-table" tabindex="0" aria-label="액티언 옵션별 렌트료"><table><thead><tr><th>옵션</th><th>외장 색상</th><th>월 렌트료</th><th>보증금</th></tr></thead><tbody>' + rows + '</tbody></table></div></details><p>' + esc(l.tableNote) + '</p></div>';
+  }
   function featured(p, base) {
     var f = p.featured;
     var cards = f.cards.map(function (c) {
@@ -185,7 +196,7 @@
     var tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.content = p.themeColor;
 
     document.getElementById('promo-main').innerHTML =
-      header(p) + hero(p, base, theme) + quicklinks(p) + featured(p, base) + newcar(p, base) + rerent(p, base) + deposit(p) + extra(p, base);
+      header(p) + hero(p, base, theme) + quicklinks(p) + launch(p, base) + featured(p, base) + newcar(p, base) + rerent(p, base) + deposit(p) + extra(p, base);
     document.getElementById('promo-notice').innerHTML = '<b>유의사항</b> · ' + esc(p.notice);
     document.getElementById('promo-footer').innerHTML = '<span>' + esc(p.footer.left) + '</span><span>' + esc(p.footer.right) + '</span>';
 
