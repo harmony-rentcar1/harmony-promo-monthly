@@ -52,19 +52,19 @@ window.PROMO = {
         brand: { icon: "✦", name: "HARMONY HOLIDAY COLLECTION", small: "DECEMBER SPECIAL" },
         headerLabel: "12월 홀리데이 컬렉션 디 올 뉴 투싼 12월 특별 혜택",
         titleHtml: "디 올 뉴 <strong>투싼</strong>", car: "디 올 뉴 투싼", chip: "12월 특별 혜택",
-        image: { pc: "tucson-pc.png", mobile: "tucson-m.png", alt: "디 올 뉴 투싼 12월 프로모션: 보증금 100만원, 월 렌트료 83.6만원부터" },
+        image: { pc: "tucson-pc-v7.png", mobile: "tucson-m-v7.png", alt: "디 올 뉴 투싼 12월 프로모션: 보증금 100만원, 월 렌트료 76만원부터" },
         footerLeft: "투싼 12월 혜택", footerRight: "상세 내용은 이미지 참조"
       },
       {
         layout: "square", tone: "green",
         kicker: "DECEMBER SPECIAL", title: "2027 쏘나타", car: "2027 쏘나타", chip: "12월 특별 혜택",
-        image: { pc: "sonata.png", alt: "2027 쏘나타 12월 프로모션 안내 이미지" },
+        image: { pc: "sonata-v7.png", alt: "2027 쏘나타 12월 프로모션: 월 렌트료 63.4만원~" },
         footerLeft: "쏘나타 프로모션 조건", footerRight: "상세 내용은 이미지 참조"
       },
       {
         layout: "square", tone: "pink",
         kicker: "DECEMBER SPECIAL", title: "아반떼 특가", car: "아반떼", chip: "신차 · 중고",
-        image: { pc: "avante.png", alt: "아반떼 12월 프로모션: 신차 중고 보증금 동일, 월 렌트료 안내" },
+        image: { pc: "avante-v7.png", alt: "아반떼 12월 프로모션: 신차 중고 보증금 동일, 26년형 신차 월 렌트료 57만원" },
         footerLeft: "아반떼 신차·중고 혜택", footerRight: "상세 내용은 이미지 참조"
       }
     ]
