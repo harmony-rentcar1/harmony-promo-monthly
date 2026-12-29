@@ -5,7 +5,7 @@
  *   비워 두면 "상담신청" 버튼이 보이지 않습니다.
  * - 동의 문구는 다이렉트 개인정보 처리방침(2023. 8. 16. 시행)을 기준으로 쓴 것입니다. 게시 전에 법무·개인정보 담당 확인이 필요합니다.
  */
-window.CONSULT_ENDPOINT = "https://harmonyrentcar.com/inquiry"; // 개발 서버에 API 반영 후 동작. 운영 전환 시 운영 주소로 교체
+window.CONSULT_ENDPOINT = "https://dev.harmonydirect.co.kr/promo/inquiry"; // 개발 서버에 API 반영 후 동작. 운영 전환 시 운영 주소로 교체
 window.CONSULT_CONSENT = {
   title: "개인정보 수집·이용 동의 (필수)",
   lines: [
