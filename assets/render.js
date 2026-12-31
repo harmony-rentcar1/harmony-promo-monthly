@@ -190,6 +190,30 @@
   }
 
   window.renderPromo = function (p, base) {
+    if (p.customJanuary) {
+      document.title = p.title;
+      var description = document.querySelector('meta[name="description"]');
+      if (description) description.content = p.description;
+      var target = document.getElementById('promo-main');
+      target.innerHTML = '<iframe id="hq-january-promo" title="2027년 1월 고객 프로모션" src="' +
+        base + 'promotion.html?embed=1" loading="eager" scrolling="no" style="display:block;width:100%;height:2200px;border:0;overflow:hidden;border-radius:14px"></iframe>';
+      var frame = document.getElementById('hq-january-promo');
+      window.addEventListener('message', function (event) {
+        if (event.origin !== location.origin || event.source !== frame.contentWindow) return;
+        var d=event.data;
+        if (!d || d.type !== 'harmony-january-content-height') return;
+        var height=Number(d.height);
+        if (Number.isFinite(height) && height >= 200 && height <= 30000 &&
+            Math.abs(frame.getBoundingClientRect().height-height)>3) {
+          frame.style.height=Math.ceil(height)+'px';
+        }
+      });
+      document.getElementById('promo-notice').textContent='';
+      document.getElementById('promo-footer').innerHTML =
+        '<span>2027 JANUARY PROMOTION</span><span>하모니렌트카</span>';
+      return;
+    }
+
     var theme = window.PROMO_THEME;
     document.title = p.title;
     var meta = document.querySelector('meta[name="description"]'); if (meta) meta.content = p.description;
